@@ -17,10 +17,16 @@ function loadManifest(baseDir: string): BountyManifest {
   if (!Array.isArray(parsed.bounties) || parsed.bounties.length === 0) {
     throw new Error('BOUNTY.json must contain a non-empty bounties array');
   }
-  const uniqueUrls = [...new Set(parsed.bounties.map((u) => u.trim()).filter(Boolean))];
+  const uniqueUrls = [...new Set(parsed.bounties.map((u) => String(u).trim().replace(/\/+$/, '')).filter(Boolean))];
+  const BOUNTY_URL = /^https:\/\/make\.fun\/bounty\/[a-z0-9][a-z0-9-]*$/;
   for (const url of uniqueUrls) {
-    if (!url.startsWith('https://make.fun/bounty/')) {
+    if (!BOUNTY_URL.test(url)) {
       throw new Error(`Invalid bounty URL: ${url}`);
+    }
+    // The rules forbid naming this contributed bounty itself or a house bounty.
+    const slug = url.slice('https://make.fun/bounty/'.length);
+    if (slug.startsWith('bounty-contributed-') || !slug.startsWith('u-')) {
+      throw new Error(`Not a user-launched bounty: ${url}`);
     }
   }
   return { bounties: uniqueUrls };

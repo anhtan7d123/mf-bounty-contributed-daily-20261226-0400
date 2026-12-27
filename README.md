@@ -8,6 +8,7 @@ Submission for [`bounty-contributed-daily-20261226-0400`](https://make.fun/bount
 
 ## Included Paid Bounties
 - [Sudoku Blitz: Fastest 64-Grid Python 3.13 Solver](https://make.fun/bounty/u-anhtan7d123-sudoku-blitz-fastest-64-grid-python-3-1b9a4cb8)
+- [Set Cover Blitz: Fastest Exact Weighted Cover in Python 3.13](https://make.fun/bounty/u-anhtan7d123-set-cover-blitz-fastest-exact-weighted-323ebce7)
 
 ## Local Verification
 ```bash
